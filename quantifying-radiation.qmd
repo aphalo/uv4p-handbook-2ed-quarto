@@ -1182,18 +1182,20 @@ to be ignored.
 The definition of PAR proposed by @McCree1972b was inspired by how illuminance,
 the brightness of light as perceived by humans is routinely measured. He
 proposed a definition based on numerous action spectra of photosynthesis he had
-measured in leaves of several different crop plants. These action spectra were
-based on absorbed photons rather than on the incident photon flux. He decided to
-ignore the effect of variation in absorptance on the basis that absorptance is
-very high in leaves of healthy plants. Thus, when we use PAR to quantify light
-we assume all incident photons in the range $400\ldots 700$ nm absorbed and
-equally effective.
+measured in leaves of more than 20 different crop plants many of them grown
+under two different conditions [@McCree1971]. In addition to action spectra on
+an incident energy base [@McCree1971, Tables V and VI], he published quantum
+yield spectra based on absorbed photons, rather than on the incident photon flux
+[@McCree1971, Tables III and IV]. McCree decided to ignore the effect of variation
+in absorptance on the basis that absorptance is very high in leaves of healthy
+plants . Thus, when we use PAR to quantify light we assume all incident photons
+in the range $400\ldots 700$ nm are equally absorbed and equally effective.
 
-PAR does not attempt to describe the light response of photosynthesis of plants
+PAR does not attempt to describe the light response of photosynthesis in plants
 of any given species growing in any specific environment. PAR is a technical
 method for quantification of light in a way relevant to plants in general,
 _approximating_ the response expected from important crop plants just enough for
-it to be useful. In this respect, it is similar to how the brightness of
+it to remain useful. In this respect, it is similar to how the brightness of
 illumination is assessed based on the typical response of human vision, ignoring
 variation among individuals.
 
@@ -1233,9 +1235,9 @@ different mean action spectra, one for field-grown crop plants and one for
 growth-chamber-grown crop plants we end up with two new variations on
 photosynthetically active radiation. This approach also extends the wavelength
 range to that in the measured action spectra. No broadband sensors are available
-for measuring PQYR and needs to be measured with a spectroradiometer or a PAR
-sensor with a light-source specific calibration. @xxxx Bugbee et al tested the
-difference....
+for measuring PQYR. Thus, it needs to be measured using a spectroradiometer or
+approximated with a PAR sensor with a light-source specific calibration. @xxxx
+Bugbee et al tested the difference....
 
 ```{r}
 #| label: fig-PQYR-BSWF
@@ -1247,37 +1249,46 @@ autoplot(PAR("McCree.field.mean"),
            unit.in = "photon", unit.out = "photon") 
 ```
 
-It must be kept in mind that the original spectra were
-measured under single colour light in bands 25 nm wide spaced by
-25 to 30 nm. Differently to with McCree's definition, when calculating these
-quantities the weights ($a_q(\lambda)$) applied are extracted directly from the
-mean action spectrum curve, as for PAR, ignoring the difference between incident
-and absorbed photons. The weights are different for energy and photon
-spectral irradiance, corresponding to action spectra being expressed per unit
-energy or per photon (or mole of photons).
+It must be kept in mind that the original spectra were monochromatic, i.e.,
+measured under single colour light in bands 25 nm wide spaced by 25 to 30 nm.
+Differently to McCree's definition, when calculating these quantities the
+weights ($a_q(\lambda)$) applied are extracted directly from the mean action
+spectrum curve, based on incident photons. The weights are different for energy
+and photon spectral irradiance, corresponding to action spectra being expressed
+per unit energy or per photon (or mole of photons).
 
 $$Q_\mathrm{PQYR} = \int_{\mathrm{350\,nm}}^\mathrm{750\,nm} a_q(\lambda)\times 
 Q(\lambda)\ d \lambda$$
 
-A more recent variation on PAR is extended PAR (ePAR) @ZhenXXX and justified in
-that far-red photons can drive photosynthesis. Extended PAR is based on the same
-simple photon-based BSWF as McCree's PAR but with the wavelength range extended
-by 50 nm into the far red region, thus, based on a wavelength range of
-$400\ldots 750$ nm.
+PQYR based on an average spectrum, even if requiring a spectrometer for its
+measurement, provides only a small improvement over PAR, and PAR remains
+the overwhelmingly preferred quantity in use.
+
+A more recent variation on PAR is extended PAR (ePAR) with a definition
+justified in that far-red photons can drive photosynthesis and that their
+quantum efficiency is high [@Zhen2020a;@Zhen2022a]. However, this definition
+fails to take into account the role of absorptance and that PAR and ePAR sensors
+are used to quantify the light useful for photosynthesis by detecting incident
+rather than absorbed photons.
+
+Extended PAR is based on the same simple photon-based BSWF as McCree's PAR but
+with the wavelength range extended by 50 nm into the far red region, thus, based
+on a wavelength range of $400\ldots 750$ nm.
 
 $$Q_\mathrm{ePAR} = \int_\mathrm{400\,nm}^\mathrm{750\,nm} Q(\lambda)\ d \lambda$$
 
-However, the role of far red light in photosynthesis is synergistic, known as
-Emerson's effect. Far red light cannot drive photosynthesis on its own, but only
-when shorter wavelengths are concurrently present with high enough photon
-irradiance. Simple ePAR sensors like the SQ-610-SS from Apogee @fig-ePAR-spct
-ignore this, and do give an ePAR reading higher than zero under pure far-red
-radiation from LEDs and possibly too high readings under light from incandescent
-lamps. When computing extended PAR from spectral data, the VIS light requirement
-can be considered in the calculations and the value capped when needed to
-account for the synergistic nature of the response to far red. We use xPAR to
-describe the constrained version of ePAR. The factor 1.4 used in the equation
-below is a coarse approximation.
+The role of far red light in photosynthesis can be synergistic, with the
+enhancement observed in quantum yield named Emerson's effect. Far red light does
+not effectively drive photosynthesis on its own, but can enhance the quantum
+efficiency with which shorter wavelengths concurrently present can drive
+photosynthesis. Simple ePAR sensors like the SQ-610-SS from Apogee
+@fig-ePAR-spct ignore this, and do give an ePAR reading too high under
+pure far-red radiation from LEDs and possibly too high readings under light from
+incandescent lamps. When computing extended PAR from spectral data, the VIS
+light requirement can be considered in the calculations and the value capped
+when needed to account for the synergistic nature of the response to far red. We
+use xPAR to describe the constrained version of ePAR define by @Bugbeexxxx.
+The factor 1.4 used in the equation below is a coarse approximation.
 
 $$Q_\mathrm{xPAR} = \mathrm{min}\left(1.4 \times \int_\mathrm{400\,nm}^\mathrm{700\,nm} Q(\lambda)\ d \lambda,\ \ \
 \int_\mathrm{400\,nm}^\mathrm{750\,nm} Q(\lambda)\ d \lambda\right)$$
@@ -1303,16 +1314,56 @@ autoplot(PAR("ePAR"), range = c(300, 800), geom = "spct",
 
 ```
 
+::: callout-caution
+# Are ePAR, xPAR or YQPR preferable to PAR
+
+When considering $A$ at leaf level, While PAR can slightly underestimate light
+available for photosynthesis when FR is a major component of incident light, in
+such a situation ePAR and xPAR will grossly overestimate it by ignoring that a
+large proportion of FR photons are either reflected or transmitted by leaves and
+unable to contribute to photosynthesis.
+
+In principle, a quantity based directly on an action spectrum can be expected to
+provide a more accurate estimate of light use than a simplified one. However, as
+the shape of the spectrum varies among species and growing conditions, using an
+average spectrum brings only a small benefit, at least when considering light
+sources with a broad spectrum. In contrast, the usefulness of PAR lies in that
+it is relevant within a reasonable margin of error across all major crop species
+and most likely also for the majority of C3 and C4 wild plant species.
+
+In the case of light spectra very different to sunlight, the main problem is not
+the actual definition of PAR, but instead, the deviations of sensor's spectral
+response away from PAR's definition. We can still use PAR as a quantity, but
+measurements must take into sensor's limitations either through
+light-source-specific calibration or by a spectroradiometer instead of a
+broadband sensor.
+
+The role of FR in enhancing growth relates mainly to photomorphology rather than
+leaf-level photosynthesis, although in a canopy with high LAI FR absorptance
+can be enhanced compared to leaves. However, canopy-related effects are
+difficult to quantify with a single point measurement of irradiance.
+
+An complication is that the canopy level action spectrum of
+photosynthesis can potentially differ from that of individual leaves, because of
+both the differences in physiology and optical properties of leaves at different
+canopy depths and the integration of these responses together with the gradient
+in spectral irradiance in a canopy. Under the conditions of relatively high leaf
+area index (LAI) tested by @Zhen2020a, ePAR was indeed a better predictor of
+canopy photosynthesis than PAR. However, because the absorption and use of FR
+photons depends on multiple mechanisms, the contribution of FR to $A$ can be 
+expected to depend both on LAI and plant morphology, and, thus, also on growing
+conditions and onthogeny.
+:::
 
 Before the proposal of PAR by McCree two quantities based on similar wavelength
 ranges were proposed as relevant to photosynthesis, but based on integrating
-spectral energy irradiance. The @Gabrielsen1940 used the same wavelength
-range as McCree's PAR ($400\ldots 700$ nm) while that proposed by Nichiporovich used a slightly
-wider band of wavelengths one ($380\ldots 710$ nm).
+spectral energy irradiance. @Gabrielsen1940 used the same wavelength range as
+McCree's PAR ($400\ldots 700$ nm) while that proposed by Nichiporovich used a
+slightly wider band of wavelengths ($380\ldots 710$ nm).
 
 With a spectroradiometer we can measure the spectral energy irradiance, and if
 necessary convert it into spectral photon irradiance, and apply any of the
-equations above to obtain measured values for the different quantities
+equations to obtain measured values for the different quantities
 described above. @tbl-PAR-ePAR-xPAR shows the results of applying this approach
 to several different natural and artificial light sources. Most important is
 that the differences among them depend on the spectrum of the light source.
@@ -3178,9 +3229,6 @@ It is always essential to specify clearly the normalization wavelength,
 the mathematical formulation and the BSWF used when describing the
 calculation of effective UV doses.
 
-:::::::: multicols
-2
-
 ## Appendix: Calculation of effective doses with Excel {#app:Excel}
 
 Let us start with a text file generated by a spectroradiometer and its
@@ -3205,7 +3253,7 @@ this, insert a new column to the left of the one containing the measured
 data. In this new column you should fill in the wavelength values, which
 can be done in the following way without typing every value:
 
-:::: figure*
+::: figure*
 ::: footnotesize
     "a","Irradiance [W/(cm^2 nm)]",971217,250.00,400.00,1.00
     1.439562E-010
@@ -3221,7 +3269,7 @@ can be done in the following way without typing every value:
     2.570309E-010
     ...
 :::
-::::
+:::
 
 Type the first two values, i.e. in this case first "250" in the cell
 left of the one containing the first radiation value 1.439562E-010.
