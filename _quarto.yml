@@ -72,7 +72,7 @@ book:
   comments: 
     hypothesis:
       theme: clean
-      openSidebar: true
+      openSidebar: false
   draft-mode: visible
   
 bibliography:
